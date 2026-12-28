@@ -16,6 +16,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 /* Same canonical origin as the metadata module uses — imported rather than
    duplicated so a domain move cannot desync the sitemap and the share cards. */
 const { SITE_URL } = await import(pathToFileURL(resolve(root, 'src/lib/seo.js')).href)
+const { articles } = await import(pathToFileURL(resolve(root, 'src/data/articles.js')).href)
 const dist = resolve(root, 'dist')
 const ssrOutDir = resolve(root, '.prerender')
 
@@ -101,6 +102,21 @@ function routeToFile(url) {
   return clean === '' ? resolve(dist, 'index.html') : resolve(dist, clean, 'index.html')
 }
 
+function sitemapXml(paths) {
+  const articleDates = new Map(articles.map(article => [`/wiki/${article.slug}`, article.date]))
+  const urls = paths.map(path => {
+    const loc = `${SITE_URL}${path === '/' ? '/' : path}`
+    const lastmod = articleDates.get(path)
+    return [
+      '  <url>',
+      `    <loc>${esc(loc)}</loc>`,
+      ...(lastmod ? [`    <lastmod>${esc(lastmod)}</lastmod>`] : []),
+      '  </url>',
+    ].join('\\n')
+  })
+  return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>', ''].join('\\n')
+}
+
 async function main() {
   const { render } = await buildServerBundle()
   const { getPrerenderPaths } = await import(pathToFileURL(resolve(root, 'src/lib/meta.js')).href)
@@ -132,8 +148,10 @@ async function main() {
   }
 
   await rm(ssrOutDir, { recursive: true, force: true })
+  await writeFile(resolve(dist, 'sitemap.xml'), sitemapXml(paths), 'utf8')
 
   console.log(`\nprerender: wrote ${written}/${paths.length} static HTML files`)
+  console.log(`sitemap: wrote ${paths.length} canonical public URLs to dist/sitemap.xml`)
   for (const f of failures) console.error(`  FAILED ${f.url}: ${f.message}`)
   if (failures.length) process.exitCode = 1
 }
