@@ -12,6 +12,8 @@ const network = [
   ['ThreadMyMail — AI Email Harness', 'https://threadmymail.omixsystems.store'],
 ]
 
+const socials = [["Facebook","https://facebook.com/100513223107010"],["TikTok","https://www.tiktok.com/@marvelmiscellany123"],["YouTube","https://www.youtube.com/@OMIXDIGITAL"],["LinkedIn","https://www.linkedin.com/in/gideon-langat-5b32b3301"],["GitHub","https://github.com/oliver4441"]]
+
 const tools = [
   ['Get a quote', '/quote'],
   ['Free business audit', '/audit'],
@@ -48,7 +50,15 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="footer-heading">Work with us</p>
+            <p className="footer-heading">Follow OMIX</p>
+            <div className="footer-links">
+              {socials.map(([label, href]) => (
+                <a key={href} className="strike-link" href={href} target="_blank" rel="noopener noreferrer">
+                  {label} ↗
+                </a>
+              ))}
+            </div>
+            <p className="footer-heading mt-7">Work with us</p>
             <div className="footer-links">
               {tools.map(([label, to]) => (
                 <Link key={to} className="strike-link" to={to}>
@@ -67,6 +77,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} OMIX Digital Solutions. All rights reserved.</span>
           <span className="flex flex-wrap gap-x-5 gap-y-1">
             <Link to="/wiki" className="strike-link">Knowledge Base</Link>
+            <a href="/sitemap.xml" className="strike-link">XML Sitemap</a>
             <Link to="/admin" className="strike-link">Admin</Link>
             <span>Sketchbook edition — hand-drawn in Nairobi</span>
           </span>
