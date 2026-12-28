@@ -109,7 +109,6 @@ export const articles = [
       ['Built for agents and applications', 'Bifrost is intended to fit both conventional software and AI-agent workflows. The goal is a shared infrastructure layer that can sit underneath multiple applications, agents and development environments.'],
       ['The next layer of the OMIX ecosystem', 'Bifrost joins the OMIX product ecosystem alongside products such as Aide, Veyra, Decimal and Omni Analytics. It represents OMIX moving further into infrastructure for software teams building with AI.']
     ]
-  }
   },
   {
     slug: 'follow-omix-digital-solutions',
