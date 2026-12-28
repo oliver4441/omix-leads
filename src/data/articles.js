@@ -110,7 +110,8 @@ export const articles = [
       ['The next layer of the OMIX ecosystem', 'Bifrost joins the OMIX product ecosystem alongside products such as Aide, Veyra, Decimal and Omni Analytics. It represents OMIX moving further into infrastructure for software teams building with AI.']
     ]
   }
-  ,{
+  },
+  {
     slug: 'follow-omix-digital-solutions',
     title: 'Follow OMIX Digital Solutions: Our Official Social Channels',
     category: 'Why OMIX',
