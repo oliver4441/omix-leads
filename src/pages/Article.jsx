@@ -6,6 +6,14 @@ import { BRAND_URL, SITE_URL, SITE_NAME, categorySlug, clearJsonLd, setCanonical
 import { UnderlineScribble, CornerMarks } from '../components/Doodles'
 import '../styles/journal-motion.css'
 
+const OFFICIAL_SOCIAL_LINKS = [
+  ['Facebook', 'https://facebook.com/100513223107010'],
+  ['TikTok', 'https://www.tiktok.com/@marvelmiscellany123'],
+  ['YouTube', 'https://www.youtube.com/@OMIXDIGITAL'],
+  ['LinkedIn', 'https://www.linkedin.com/in/gideon-langat-5b32b3301'],
+  ['GitHub', 'https://github.com/oliver4441'],
+]
+
 export default function Article() {
   const { slug } = useParams()
   const article = articles.find(a => a.slug === slug)
@@ -48,8 +56,8 @@ export default function Article() {
       datePublished: article.date,
       dateModified: article.date,
       inLanguage: 'en',
-      author: { '@type': 'Organization', name: 'OMIX Systems', url: `${BRAND_URL}/` },
-      publisher: { '@type': 'Organization', name: 'OMIX Systems', url: `${BRAND_URL}/` },
+      author: { '@type': 'Organization', name: 'OMIX Digital Solutions', url: `${BRAND_URL}/`, sameAs: OFFICIAL_SOCIAL_LINKS.map(([, href]) => href) },
+      publisher: { '@type': 'Organization', name: 'OMIX Digital Solutions', url: `${BRAND_URL}/`, sameAs: OFFICIAL_SOCIAL_LINKS.map(([, href]) => href) },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       articleSection: article.category,
       keywords: [article.category, 'OMIX', 'software engineering', 'digital products'],
@@ -121,6 +129,21 @@ export default function Article() {
               </div>
             </section>
           ))}
+
+          {article.slug === 'follow-omix-digital-solutions' && (
+            <section className="mt-12 rounded-2xl border border-current/15 p-6 md:p-8" aria-labelledby="official-social-heading">
+              <p className="kicker">Official profiles</p>
+              <h2 id="official-social-heading" className="hand-h3 mt-2">Follow OMIX on these channels.</h2>
+              <p className="ink-soft mt-2">These are the official profile destinations linked from OMIX-owned websites.</p>
+              <ul className="mt-5 flex flex-wrap gap-3">
+                {OFFICIAL_SOCIAL_LINKS.map(([label, href]) => (
+                  <li key={href}>
+                    <a className="btn btn-secondary" href={href} target="_blank" rel="noopener noreferrer">{label} <ArrowRight size={15} aria-hidden="true" /></a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {related.length > 0 && (
             <section className="mt-14">
