@@ -110,6 +110,23 @@ export const articles = [
       ['The next layer of the OMIX ecosystem', 'Bifrost joins the OMIX product ecosystem alongside products such as Aide, Veyra, Decimal and Omni Analytics. It represents OMIX moving further into infrastructure for software teams building with AI.']
     ]
   }
+  ,{
+    slug: 'follow-omix-digital-solutions',
+    title: 'Follow OMIX Digital Solutions: Our Official Social Channels',
+    category: 'Why OMIX',
+    excerpt: 'Where to follow OMIX for product announcements, engineering work, company updates and new releases — with links to our official channels.',
+    readTime: '4 min read',
+    date: '2026-12-28',
+    sections: [
+      ['Why we publish across social channels', 'OMIX Digital Solutions builds software products, SaaS platforms, business systems and digital infrastructure. Our social channels provide a public record of what we are building, what we release, the ideas behind our work and how the company evolves. The OMIX Journal remains the deeper, long-form source; social channels help readers discover updates and follow ongoing work.'],
+      ['Facebook — company updates and community', 'Follow OMIX on Facebook for company announcements, product updates and community-facing information. Official profile: https://facebook.com/100513223107010'],
+      ['TikTok — short-form product and build updates', 'Our TikTok channel is used for shorter updates, demonstrations and snapshots of work in progress. Official profile: https://www.tiktok.com/@marvelmiscellany123'],
+      ['YouTube — video and demonstrations', 'Subscribe on YouTube for video updates, product walkthroughs and demonstrations as they become available. Official channel: https://www.youtube.com/@OMIXDIGITAL'],
+      ['LinkedIn — professional and company updates', 'Connect with the OMIX founder and follow professional updates, company developments and technology work. Official profile: https://www.linkedin.com/in/gideon-langat-5b32b3301'],
+      ['GitHub — software and open development', 'Explore public repositories and development activity from the OMIX engineering ecosystem. Official GitHub profile: https://github.com/oliver4441'],
+      ['Use official links', 'Use the links on this page and the OMIX website to reach our official profiles. Be cautious of accounts using similar names that are not linked from our official domains. For project enquiries, use the contact options on https://omixsystems.store.']
+    ]
+  }
 ]
 
 export const categories = [...new Set(articles.map(article => article.category))]
