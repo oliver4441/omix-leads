@@ -7,7 +7,12 @@
 import { BRAND_URL, SITE_URL, SITE_NAME, categorySlug } from './seo.js'
 import { articles, categories } from '../data/articles.js'
 
-const ORGANISATION = { '@type': 'Organization', name: 'OMIX Systems', url: `${BRAND_URL}/` }
+const ORGANISATION = {
+  '@type': 'Organization',
+  name: 'OMIX Digital Solutions',
+  url: `${BRAND_URL}/`,
+  sameAs: ["https://facebook.com/100513223107010","https://www.tiktok.com/@marvelmiscellany123","https://www.youtube.com/@OMIXDIGITAL","https://www.linkedin.com/in/gideon-langat-5b32b3301","https://github.com/oliver4441"],
+}
 
 const noindex = (title, description, url) => ({
   title,
