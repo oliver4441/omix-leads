@@ -300,12 +300,32 @@ export default function Home() {
               <a href="https://omixsystems.store/#contact" className="btn btn-secondary" target="_blank" rel="noreferrer">
                 Start a conversation <ArrowUpRight size={18} aria-hidden="true" />
               </a>
+              <a href="/sitemap.xml" className="btn btn-secondary">
+                XML sitemap <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
             </div>
           </div>
           <hr className="rule-dashed" />
           <p className="hand-lead mt-7 max-w-[60ch]">
             Explore the products, infrastructure and experiments that turn these ideas into working software.
           </p>
+          <div className="mt-10 border-t border-white/15 pt-7">
+            <p className="kicker">Follow the work</p>
+            <p className="mt-2 max-w-[58ch] ink-soft">Follow OMIX Digital Solutions for product updates, engineering notes, releases and behind-the-scenes work.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {[
+                ['Facebook', 'https://facebook.com/100513223107010'],
+                ['TikTok', 'https://www.tiktok.com/@marvelmiscellany123'],
+                ['YouTube', 'https://www.youtube.com/@OMIXDIGITAL'],
+                ['LinkedIn', 'https://www.linkedin.com/in/gideon-langat-5b32b3301'],
+                ['GitHub', 'https://github.com/oliver4441'],
+              ].map(([label, href]) => (
+                <a key={href} href={href} className="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  {label} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>
