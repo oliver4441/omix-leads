@@ -25,7 +25,19 @@ export default defineConfig({
       injectRegister: false,
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff2}'],
+        // Explicit output directory keeps Workbox's file discovery aligned with Vite's build output.
+        globDirectory: 'dist',
+        globPatterns: ['**/*'],
+        // Always precache the app shell; this also prevents an empty-manifest build if
+        // an asset glob changes or a future output format uses unexpected extensions.
+        additionalManifestEntries: [{ url: '/index.html', revision: null }],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/blog\\.omixsystems\\.store\/.*\\.(?:js|css|woff2?|png|svg)$/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'omix-static-assets', expiration: { maxEntries: 100, maxAgeSeconds: 2592000 } },
+          },
+        ],
         // Serve the cached app shell for client-side routes while offline.
         navigateFallback: '/index.html',
         // Never let the shell swallow these: they must always hit the network.
